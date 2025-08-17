@@ -1,0 +1,40 @@
+# Function to calculate the final price after a discount and handle user interaction.
+# It takes no parameters as it will prompt the user for input internally.
+def calculate_and_display_discount():
+    """
+    Prompts the user for price and discount, calculates the final price,
+    and displays the result.
+    
+    This function combines the calculation logic and user interaction
+    into a single, executable unit.
+    """
+    try:
+        # Prompt the user for input and convert to a number.
+        original_price = float(input("Enter the original price: "))
+        discount_percentage = float(input("Enter the discount percentage: "))
+
+        # Use a control flow statement (if-else) to check the discount condition.
+        # The condition is '>=' to apply the discount for 20% or higher.
+        if discount_percentage >= 20.0:
+            # Calculate the final price if the condition is met.
+            # This formula calculates the discounted price directly.
+            final_price = original_price * (1 - discount_percentage / 100)
+            print(f"A discount of {discount_percentage}% was applied.")
+            print(f"The final price is: ${final_price:.2f}")
+        else:
+            # If the condition is not met, return the original price.
+            print("No discount was applied because the percentage was less than 20%.")
+            print(f"The original price remains: ${original_price:.2f}")
+
+    except ValueError:
+        # Handle the case where the user enters non-numeric input.
+        print("Invalid input. Please enter a valid number for the price and percentage.")
+    except Exception as e:
+        # Catch any other potential errors.
+        print(f"An unexpected error occurred: {e}")
+
+# The main execution block.
+if __name__ == "__main__":
+    calculate_and_display_discount()
+
+
